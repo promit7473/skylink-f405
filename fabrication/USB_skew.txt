@@ -1,0 +1,12 @@
+USBC     D+  31.65 mm 2 vias   208.1 ps | D-  28.98 mm 5 vias   200.3 ps | skew   7.8 ps branched: see paths
+HUB_UP   D+  13.68 mm 2 vias   105.1 ps | D-  12.92 mm 2 vias   100.9 ps | skew   4.3 ps OK
+RV_USB   D+  16.15 mm 0 vias    96.4 ps | D-  16.09 mm 0 vias    96.1 ps | skew   0.3 ps OK
+RVH_USB  D+  16.52 mm 2 vias   117.2 ps | D-  14.92 mm 2 vias   106.1 ps | skew  11.1 ps OK
+CAM_USB  D+  42.50 mm 1 vias   264.5 ps | D-  44.75 mm 1 vias   278.0 ps | skew  13.5 ps OK
+LTE_USB  D+  60.33 mm 3 vias   384.6 ps | D-  57.79 mm 2 vias   366.7 ps | skew  17.9 ps OK
+STM_USB  D+  36.87 mm 4 vias   259.9 ps | D-  28.77 mm 2 vias   216.9 ps | skew  43.0 ps FS (n/a)
+ESP_USB  D+  56.05 mm 5 vias   386.4 ps | D-  61.30 mm 3 vias   391.5 ps | skew   5.1 ps FS (n/a)
+path delays (shortest copper path, pad to pad):
+  J30.A6/A7 -> U44.9/8: D+ 70.2 ps, D- 85.2 ps, skew 15.0 ps OK
+  J30.A6/A7 -> U45.9/8: D+ 186.6 ps, D- 191.6 ps, skew 5.0 ps OK
+worst High-Speed skew 17.9 ps (limit 25.0 ps): PASS

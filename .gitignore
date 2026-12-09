@@ -1,0 +1,5 @@
+*.lck
+*-backups/
+__pycache__/
+*.pyc
+fp-info-cache

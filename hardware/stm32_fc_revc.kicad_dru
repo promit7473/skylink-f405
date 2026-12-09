@@ -1,0 +1,30 @@
+(version 1)
+
+# Rev C custom design rules (docs/RevC_Design_Spec.md §5: 0.09/0.09 mm escape rules at the RV1106's 0.35 mm-pitch QFN).
+# JLCPCB 8-layer capability: 0.09 mm (3.5 mil) minimum trace and space.
+
+(rule "RV1106 fine-pitch escape"
+	(condition "A.memberOfFootprint('U40') || B.memberOfFootprint('U40') || A.intersectsCourtyard('U40') || B.intersectsCourtyard('U40')")
+	(constraint clearance (min 0.09mm))
+	(constraint track_width (min 0.09mm)))
+
+# Last-resort neck-downs placed by tools/finish3.py (Default/Supply nets only): 0.1 mm tracks may sit 0.09 mm from
+# other copper (JLCPCB multilayer 3.5 mil minimum). Every other track keeps its net-class clearance.
+(rule "neck-down spacing"
+	(condition "(A.Type == 'Track' && A.Width <= 0.101mm) || (B.Type == 'Track' && B.Width <= 0.101mm)")
+	(constraint clearance (min 0.09mm)))
+
+# Narrow +5V branches (<= 0.25 mm: signal-level loads such as the TLV75718 input and the EN RC networks, < 0.1 A) and
+# +5V vias need only the Supply-class clearance (IPC-2221: 0.1 mm suffices below 15 V); full-width +5V power traces
+# keep the Power-class 0.2 mm.
+(rule "narrow +5V stubs"
+	(condition "(A.NetName == '+5V' && ((A.Type == 'Track' && A.Width <= 0.251mm) || A.Type == 'Via')) || (B.NetName == '+5V' && ((B.Type == 'Track' && B.Width <= 0.251mm) || B.Type == 'Via'))")
+	(constraint clearance (min 0.12mm)))
+
+(rule "GND via beside USB pair"
+	(condition "(A.NetName == 'GND' && A.Type == 'Via' && B.NetClass == 'USB') || (B.NetName == 'GND' && B.Type == 'Via' && A.NetClass == 'USB')")
+	(constraint clearance (min 0.11mm)))
+
+(rule "DC strap/select lines beside USB"
+	(condition "((A.NetName == 'USB_SEL_SERVICE' || A.NetName == 'USB_SEL_RVFLASH' || A.NetName == 'HUB_CFG1' || A.NetName == 'HUB_LOCALPWR') && B.NetClass == 'USB') || ((B.NetName == 'USB_SEL_SERVICE' || B.NetName == 'USB_SEL_RVFLASH' || B.NetName == 'HUB_CFG1' || B.NetName == 'HUB_LOCALPWR') && A.NetClass == 'USB')")
+	(constraint clearance (min 0.11mm)))
