@@ -70,13 +70,13 @@ KiCad checks rules; it does not check physics. Each risk got a test with a recor
 | ID | Test | Tool | Result |
 |---|---|---|---|
 | TR-001 | ERC, DRC, schematic parity | kicad-cli | **pass** |
-| TR-003 | 5 V buck: load step and ripple, 7–25 V input | ngspice | **pass** (ripple ≤ 6.6 mV in simulation) |
+| TR-003 | 5 V buck: ripple and set point, 7–25 V input | ngspice | **pass** (ripple ≤ 6.6 mV in simulation); load-step response is a pending bench test |
 | TR-004 | board + standoff modal analysis, first 6 modes | CalculiX (FreeCAD FEM) | **pass**, watch 4× blade-pass frequency |
 | TR-005 | USB D+/D− impedance and skew | openEMS + analytic | **pass**, Z<sub>diff</sub> ≈ 90–100 Ω |
-| TR-006 | 16 MHz crystal loop and load capacitance | ngspice | **pass** after load caps changed to 12 pF |
+| TR-006 | 16 MHz crystal loop and load capacitance | ST AN2867 equations (Python) | **pass** after load caps changed to 12 pF |
 | TR-007 | DC IR drop on VBAT, 5 V and 3V3 paths | padne | **pass**, worst drop 0.48 % |
-| TR-008 | thermal: buck + LDOs at 3 A / 25 V in still air | Elmer FEM | **pass** typical and in flight; worst-case bench is a known risk |
-| TR-009 | EMC design review | kicad-happy `emc` | **pass** after adding 9 stitching vias and 2 decoupling caps |
+| TR-008 | thermal: buck + LDOs at 3 A / 25 V in still air | 2-D finite-difference model (Python) | **pass** typical and in flight; worst-case bench is a known risk |
+| TR-009 | EMC design review | kicad-happy `emc` | **pass** after adding 9 stitching capacitors and 2 decoupling caps |
 
 TR-002 to TR-009 were run on the Rev B flight core, which Rev C carries over unchanged. On the final Rev C layout:
 

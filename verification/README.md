@@ -13,7 +13,7 @@ heat or vibration — those use the open-source tools below, then are confirmed 
 | Circuit / regulator stability, filters, PDN impedance | **ngspice** (KiCad's simulator) | buck/LDO transients, decoupling impedance, RC filters, divider accuracy |
 | Signal integrity (USB pair, crystal, SPI) | **openEMS** (FDTD) + Antmicro **gerber2ems** / kicad-si-wrapper | S-parameters, impedance, delay/skew from the real Gerbers |
 | DC power integrity (IR drop) | **padne** (KiCad DC PDN FEM) | voltage drop on VBAT/+5V/+3V3 paths and planes |
-| Thermal | **Elmer FEM** (or FreeCAD FEM) from the KiCad STEP | buck + diode + LDO hot-spots, IMU temperature gradient |
+| Thermal | 2-D finite-difference model (Python, `sim/thermal_2d.py`); Elmer FEM as a later cross-check | buck + diode + LDO hot-spots, IMU temperature gradient |
 | Vibration / resonance | **CalculiX** via FreeCAD FEM (modal analysis) | board + standoff mode shapes vs. motor/prop harmonics |
 | EMC pre-compliance (design review) | **kicad-happy** `emc` skill (risk analysis, not certification) | return paths, edge radiation, switching loops, ESD |
 | Measurement data | Python (numpy/scipy), ArduPilot logs (batch sampler FFT), **ArduPilot SITL** | analysis, plots, HIL/SITL flight logic |
@@ -26,9 +26,9 @@ heat or vibration — those use the open-source tools below, then are confirmed 
 | TR-003 | Buck 5 V: load step 0.2→2.5 A, input 7–25 V | ngspice (TI model) → bench scope | ΔV < 3 %, no oscillation, ripple < 30 mVpp | **PASS (sim: ripple ≤ 6.6 mV)**; load step = bench |
 | TR-004 | Board + standoffs modal analysis (first 6 modes) | CalculiX (FreeCAD FEM) | confirms/refines TR-002; mode shapes at IMUs | **PASS (watch 4× blade-pass)** 2026-10-16 |
 | TR-005 | USB D+/D− impedance and skew | openEMS + gerber2ems | 90 Ω ±15 %, skew < 25 ps | **PASS (FS)**: Zdiff ≈ 90-100 Ω (analytic + openEMS) |
-| TR-006 | 16 MHz crystal loop & load capacitance | ngspice + bench (frequency counter) | ±20 ppm, reliable start-up −20…+70 °C | **PASS after C30/C31 → 12 pF** 2026-10-16 |
+| TR-006 | 16 MHz crystal loop & load capacitance | ST AN2867 equations → bench (frequency counter) | ±20 ppm, reliable start-up −20…+70 °C | **PASS after C30/C31 → 12 pF** 2026-10-16 |
 | TR-007 | DC IR drop VBAT→buck, 5 V→ESC/servo rails, 3V3 to MCU | padne | < 2 % drop at max load | **PASS**: worst 0.48 % |
-| TR-008 | Thermal: buck + LDOs at 3 A / 25 V in still air | Elmer FEM → thermal camera | junctions < 100 °C; IMU area ΔT < 5 °C | **PASS typ./flight, RISK worst bench** 2026-10-16 |
+| TR-008 | Thermal: buck + LDOs at 3 A / 25 V in still air | 2-D finite difference → thermal camera | junctions < 100 °C; IMU area ΔT < 5 °C | **PASS typ./flight, RISK worst bench** 2026-10-16 |
 | TR-009 | EMC design review | kicad-happy emc | no high-severity findings open | **PASS after ECO** (9 stitching + 2 decoupling caps) 2026-10-16 |
 | TR-010 | Power-up / current / rails on bare board | bench supply, DMM | rails within ±3 %, idle < 250 mA @ 12 V | planned (boards) |
 | TR-011 | IMU noise floor, both IMUs, bench and props-on | ArduPilot logs, FFT | gyro noise within datasheet, no IMU-unique peaks | planned (boards) |
